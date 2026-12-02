@@ -12,47 +12,29 @@ My understanding of the product changed through the process of testing it. At fi
 
 ## Building with AI
 
-I built the prototype with Claude as a development partner. It wrote the HTML and JavaScript, the keyword rules, the scripted browser tests, and drafts of the documentation. It helped most with volume and speed:
-- turning my requirements into a working page in one pass
-- writing tests that drove the real page through every sample case
-- reworking the visual design quickly each time I asked
+I built the prototype with Claude as a development partner. It wrote the HTML and JavaScript, the keyword rules, the scripted browser tests, and drafts of the documentation. It helped most with volume and speed: it turned my requirements into a working page in one pass, wrote tests that drove the real page through every sample case, and reworked the visual design quickly each time I asked. The rules I gave it at the first milestone became the product's core safeguards: label the simulation, never paraphrase a quote, verify every quote, and don't invent evidence to fill the table.
 
-The rules I gave it at the first milestone became the product's core safeguards: label the simulation, never paraphrase a quote, verify every quote, and don't invent evidence to fill the table.
+There were some notable instances where AI assistance created problems rather than helped build the model the way that I was imaginging. First, it kept proposing more, including more than I wanted. It overcomplicated the tool, when I set out to make a simple, easy to use tool for accuracy and speed. Two classmates recommended listing every interviewee line the rules didn't match, so the user could link it by hand. Claude built that feature. When I used it, the flow became confusing: the list mixed greetings and small talk in with real evidence, and it shifted work back onto the user. I had it removed, so the tool shows only quotes it actually finds in the transcript. To keep the reviewers' underlying concern, I asked for two other changes instead: improved matching rules, and a gap panel that warns plainly that the rules can miss evidence worded differently. This is my clearest example of revising an AI suggestion. The suggestion was reasonable, but it didn't fit the user.
 
-There were some notable instances where AI assistance created problems rather than helped build the model the way that I was imaginging. 
-- It kept proposing more, including more than I wanted. It overcomplicated the tool, when I set out to make a simple, easy to use tool for accuracy and speed. 
-    Two classmates recommended listing every interviewee line the rules didn't match, so the user could link it by hand. Claude built that feature. When I used it, the flow became confusing: the list mixed greetings and small talk in with real evidence, and it shifted work back onto the user. I had it removed, so the tool shows only quotes it actually finds in the transcript. To keep the reviewers' underlying concern, I asked for two other changes instead: improved matching rules, and a gap panel that warns plainly that the rules can miss evidence worded differently. This is my clearest example of revising an AI suggestion. The suggestion was reasonable, but it didn't fit the user.
-
-- It first created an overly complicated visual for the tool. 
-    I rejected a monospaced "typewriter" font and then italic text because they made the tool harder to read. I had to declutter the look of the tool and keep it simple, clean, and easy to understand. 
-
+It also first created an overly complicated visual for the tool. I rejected a monospaced "typewriter" font and then italic text because they made the tool harder to read. I had to declutter the look of the tool and keep it simple, clean, and easy to understand.
 
 Testing was the other place my judgment mattered. Claude wrote and ran the tests, so in effect the tool was grading itself. I treat those results as evidence about the workflow, not as proof. I also made sure the documents call the analysis simulated everywhere, including in the app's header.
 
 ## Risks and trade-offs
 
-**Risk 1: over-reliance on the tool's output.** This is the risk I designed around, and it ties to the course theme of over-reliance on AI. In human-factors research the same pattern is called **automation bias**: people trust an automated aid more than they should and stop checking it (Parasuraman & Riley, 1997). In Evidence Sorter it can happen in two ways:
-- **Trusting a label.** In my Typical 2 test, the suggested signal was wrong or Unclear on all five rows. One quote was labeled "Challenges" only because the interviewee said "Rarely."
-- **Trusting silence.** In the paraphrase test, five of six real answers produced no card at all. A user could read "No linked evidence yet" as "this assumption was never discussed."
+**Risk 1: over-reliance on the tool's output.** This is the risk I designed around, and it ties to the course theme of over-reliance on AI. In human-factors research the same pattern is called **automation bias**: people trust an automated aid more than they should and stop checking it (Parasuraman & Riley, 1997). In Evidence Sorter it can happen in two ways. The first is trusting a label. In my Typical 2 test, the suggested signal was wrong or Unclear on all five rows. One quote was labeled "Challenges" only because the interviewee said "Rarely." The second is trusting silence. In the paraphrase test, five of six real answers produced no card at all. A user could read "No linked evidence yet" as "this assumption was never discussed."
 
 The people affected go beyond the user. A student who acts on these outputs could tell a sponsor that a market need doesn't exist, or that it does, on the basis of a keyword match. The sponsor might then allocate capital on that conclusion. Interviewees are affected too, because their words could be attached to claims they did not make, especially when the interviewer asked a leading question and the person simply agreed.
 
-**Risk 2: privacy and confidentiality of interview data.** Discovery transcripts contain real names, employers, supplier relationships, prices and plans, and my capstone interviews are covered by a sponsor agreement. Interviewees spoke to a student, not to a software company. The current prototype avoids this risk by design:
-- It runs entirely in the browser.
-- It sends nothing anywhere and saves nothing; refreshing clears it.
-- The repository contains only fictional samples.
-
-But the most valuable next step, a live language model, would send transcripts to an outside provider. That creates a real trade-off: better matching in exchange for moving confidential data outside the user's control.
+**Risk 2: privacy and confidentiality of interview data.** Discovery transcripts contain real names, employers, supplier relationships, prices and plans, and my capstone interviews are covered by a sponsor agreement. Interviewees spoke to a student, not to a software company. The current prototype avoids this risk by design: it runs entirely in the browser, sends nothing anywhere, and saves nothing, so refreshing clears it, and the repository contains only fictional samples. But the most valuable next step, a live language model, would send transcripts to an outside provider. That creates a real trade-off: better matching in exchange for moving confidential data outside the user's control.
 
 There is also an ownership question. The quotes belong to the interviewees, and the conclusions belong to the researcher. A tool that drafts interpretations ("may support P1") risks blurring whose judgment a conclusion reflects.
 
 ## Safeguards and limits
 
-The safeguards I built target the shortcut, not just the warning label.
-- **Every quote is verified** against the transcript. An edited quote that no longer matches cannot be accepted or exported. All three peer reviewers praised this gate, and every checkpoint test confirmed it held.
-- **The user chooses the signal.** Accepting a card opens the surrounding transcript lines and requires the user to pick the signal. The tool's guess is only a suggestion, and "Confirm and accept" stays disabled until a choice is made.
-- **Leading questions are flagged.** In the risk test, the interviewer's own keyword-filled statement never became evidence, a one-word "Yeah." was skipped, and both prompted answers were flagged in the card and in the export.
-- **Missing evidence carries a warning.** The gap panel says the rules can miss evidence worded differently, and weak matches no longer count as coverage.
+The safeguards I built target the shortcut, not just the warning label. First, every quote is verified against the transcript. An edited quote that no longer matches cannot be accepted or exported. All three peer reviewers praised this gate, and every checkpoint test confirmed it held. Second, the user chooses the signal: accepting a card opens the surrounding transcript lines and requires the user to pick the signal. The tool's guess is only a suggestion, and "Confirm and accept" stays disabled until a choice is made.
+
+Third, leading questions are flagged. In the risk test, the interviewer's own keyword-filled statement never became evidence, a one-word "Yeah." was skipped, and both prompted answers were flagged in the card and in the export. Finally, missing evidence carries a warning: the gap panel says the rules can miss evidence worded differently, and weak matches no longer count as coverage.
 
 My evidence shows these safeguards work mechanically. It does not show that they change behavior. A hurried user can still pick the suggested signal without thinking, and the missed-evidence warning is text, not a check. Those are the honest limits. The leading-question flag is itself a word rule: it missed the hedge in "Sure, I guess we'd pay a premium." On privacy, the current safeguard is simply not collecting anything. Before a live model is connected, I would need de-identification before upload, the sponsor's agreement, and a provider whose data terms fit confidential interviews. All of my evidence comes from seven fictional interviews, and I haven't timed a real user, so how much time the tool really saves is still an open question.
 
