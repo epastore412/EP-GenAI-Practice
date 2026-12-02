@@ -19,13 +19,13 @@ I built the prototype with Claude as a development partner. It wrote the HTML an
 
 The rules I gave it at the first milestone became the product's core safeguards: label the simulation, never paraphrase a quote, verify every quote, and don't invent evidence to fill the table.
 
-AI assistance also created problems, and each one needed my judgment:
-- It kept proposing more, including more than I wanted.
--   Two classmates recommended listing every interviewee line the rules didn't match, so the user could link it by hand. Claude built that feature. When I used it, the flow became confusing: the list mixed greetings and small talk in with real evidence, and it shifted work back onto the user. I had it removed, so the tool shows only quotes it actually finds in the transcript. To keep the reviewers' underlying concern, I asked for two other changes instead: improved matching rules, and a gap panel that warns plainly that the rules can miss evidence worded differently. This is my clearest example of revising an AI suggestion. The suggestion was reasonable, but it didn't fit the user.
-- **It added a browser download permission I didn't want.** I declined publishing that version and kept the simpler Copy CSV option.
-- **It drifted visually.** I rejected a monospaced "typewriter" font and then italic text because they made the tool harder to read.
-- **It built on the wrong version.** Claude revised its own backup copy of the prototype, not the exact file my classmates had tested. That makes my before-and-after comparison slightly different from what reviewers saw, and the revision document has to say so.
-- **The pieces didn't all reach the repository.** The README linked to documentation files that were never uploaded, so the links broke. AI can produce a complete set of files quickly, but checking that they actually arrive, in the right places, is still my job.
+There were some notable instances where AI assistance created problems rather than helped build the model the way that I was imaginging. 
+- It kept proposing more, including more than I wanted. It overcomplicated the tool, when I set out to make a simple, easy to use tool for accuracy and speed. 
+    Two classmates recommended listing every interviewee line the rules didn't match, so the user could link it by hand. Claude built that feature. When I used it, the flow became confusing: the list mixed greetings and small talk in with real evidence, and it shifted work back onto the user. I had it removed, so the tool shows only quotes it actually finds in the transcript. To keep the reviewers' underlying concern, I asked for two other changes instead: improved matching rules, and a gap panel that warns plainly that the rules can miss evidence worded differently. This is my clearest example of revising an AI suggestion. The suggestion was reasonable, but it didn't fit the user.
+
+- It first created an overly complicated visual for the tool. 
+    I rejected a monospaced "typewriter" font and then italic text because they made the tool harder to read. I had to declutter the look of the tool and keep it simple, clean, and easy to understand. 
+
 
 Testing was the other place my judgment mattered. Claude wrote and ran the tests, so in effect the tool was grading itself. I treat those results as evidence about the workflow, not as proof. I also made sure the documents call the analysis simulated everywhere, including in the app's header.
 
