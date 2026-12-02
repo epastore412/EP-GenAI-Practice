@@ -1,134 +1,100 @@
-# Evidence Sorter: Final Product Requirements Document
+# Evidence Sorter: Final PRD
 
-**Eva Pastore** · ESTEEM GenAI course · Final Project, December 2026
-**Live prototype:** [epastore412.github.io/EP-GenAI-Practice](https://epastore412.github.io/EP-GenAI-Practice/) · **Repository:** [github.com/epastore412/EP-GenAI-Practice](https://github.com/epastore412/EP-GenAI-Practice)
+Eva Pastore · ESTEEM GenAI course · Final Project, December 2026
 
-This document describes the prototype exactly as submitted at the Prototype Revision checkpoint. Anything not in that prototype is marked **Planned**.
+Live prototype: https://epastore412.github.io/EP-GenAI-Practice/
+
+Repository: https://github.com/epastore412/EP-GenAI-Practice
+
+This PRD describes Evidence Sorter as I submitted it at the Prototype Revision checkpoint. I did not change the prototype for the final. Anything that isn't in the submitted version is labeled as planned.
 
 ## 1. Problem and primary user
 
-**Primary user.** A graduate student or early-stage founder running sponsor-backed B2B customer-discovery interviews. The model user is an ESTEEM capstone student testing a few dozen assumptions across 50+ interviews for a corporate sponsor.
+Evidence Sorter is for someone running customer-discovery interviews who has to turn each conversation into evidence for a decision. The user I had in mind is an ESTEEM student like me: someone doing sponsor-backed B2B interviews and testing a long list of assumptions over 50+ conversations.
 
-**Their need and context.** Right after each interview, the user has an auto-generated transcript, often 3,000–6,000 words, plus an assumptions tracker to update. They must find the sentences that matter and match each one to the right assumption, many of which overlap. They also have to keep *what was said* (the observation) separate from *what they think it means* (the interpretation). Doing this by hand is slow. Under deadline pressure, interpretations get logged as facts, and evidence that never gets logged makes an assumption look untested.
+I built it because of my own capstone with Ideal Tridon Group. After every interview I had an auto-generated transcript, usually 3,000–6,000 words, and an assumptions tracker to update. I had to find the quotes that mattered and figure out which assumption each one spoke to, and a lot of my assumptions overlap. Then I had to log what the person actually said separately from what I thought it meant. At the start of the semester I had seven transcripts (about 29,000 words), 33 assumptions, and a tracker template with 50 tabs to fill in by hand. Interviews were also hard to get: 8 scheduled out of 144 contacts. So I couldn't afford to lose evidence from any of them.
 
-**Evidence the problem is real.** It comes from my own capstone. At Problem Framing I had seven transcripts totalling about 29,000 words, 33 assumptions, and a 50-tab tracker template that needed manual entry for every interview. Interviews were also scarce: 8 scheduled from 144 contacts reached. My capstone's go/no-go checkpoint depended on that evidence being complete and credible.
-
-**Intended benefit.** A faster first pass from transcript to evidence, where every piece of evidence is an exact quote the user can trace and defend to an advisor or sponsor. The user, not the tool, decides what each quote means.
+When I was rushed, two things went wrong. My own interpretations ended up in the "observation" column. And evidence I never logged made an assumption look like it hadn't been tested at all. What I wanted was a faster first pass, where every piece of evidence is an exact quote I can point to, and where I still decide what each quote means.
 
 ## 2. Central user journey
 
-1. **Start.** The user opens the page and clicks **Sort My Interview**.
-2. **Input.** They paste one transcript (one speaker turn per line, with labels such as `Interviewer:`) and their assumptions (`P1: statement`, one per line). They can optionally pick the interviewee; otherwise it is auto-detected.
-3. **Analyze.** The product returns **evidence cards**. Each card shows:
-   - the exact quote, its line number and speaker
-   - the matched assumption, with the words that made it match highlighted
-   - a "Verified in transcript" check
-   - a **suggested** signal: Supports, Challenges, Mixed or Unclear
-   - flags for weak matches and for answers that follow a leading question
-4. **Review.** For each card the user can open **Context** (the surrounding lines), **Accept…** (read the context and *choose the signal themselves*), **Edit**, or **Reject**.
-5. **Result.** The user exports a CSV of confirmed, verified rows for their tracker. A panel lists assumptions with no linked evidence yet, with a warning that the rules can miss evidence worded differently.
+The user opens the page and clicks **Sort My Interview**. They paste one transcript, with each speaker turn on its own line and labeled (for example `Interviewer:`). They also paste their assumptions, one per line, as `ID: statement` (for example `P1: Lead times delay assembly builds`). The tool picks out the interviewee automatically, or the user can choose them.
 
-Fictional sample interviews (Typical 1, Typical 2, Messy, Off-topic, Leading questions) let anyone try the flow without real data.
+After they click **Analyze**, the tool shows a set of evidence cards. Each card has:
+- the exact quote, with its line number and speaker, and a check showing it appears in the transcript word for word
+- the assumption it was matched to, with the matching words highlighted
+- a suggested signal (Supports, Challenges, Mixed or Unclear)
+- flags if the match is weak or the answer came right after a leading question
+
+The user goes through each card. They can open **Context** to read the lines around the quote, **Edit** or **Reject** a card, or click **Accept**. Accepting shows the context and asks the user to choose the signal themselves. Once they're done, they export a CSV of only the confirmed, verified rows and paste it into their tracker. A panel at the bottom lists assumptions with no linked evidence yet, with a reminder that the tool can miss evidence worded differently. There are also five fictional sample interviews, so anyone can try it without real data.
 
 ## 3. Features and status
 
 | Feature | Status |
 |---|---|
-| Three-screen flow (welcome, your interview, your evidence); opens empty for the user's own transcript | **Functional** |
-| Choosing which sentences are evidence and matching each to an assumption | **Simulated** (keyword rules stand in for AI) |
-| Suggested signal (Supports / Challenges / Mixed / Unclear) | **Simulated** (cue-word and negation rules) |
-| Highlighted matching words on each quote | **Functional** (shows why the rules matched) |
-| Word-for-word quote verification; edited quotes that no longer match cannot be accepted or exported | **Functional** |
-| Context view of the lines around a quote | **Functional** |
-| Confirm-to-accept: the user must choose the signal before a row can be exported | **Functional** |
-| Weak-match and leading-question flags | **Simulated** (rules) |
-| Interviewee auto-detection; filler and voicemail skipping | **Functional**, rule-based and **partial** (fails without speaker labels; the page warns) |
-| "No linked evidence yet" gap panel with missed-evidence warning | **Functional** |
-| CSV download and copy (confirmed, verified rows only) | **Functional** (download is blocked inside some embedded previews; copy works) |
-| Clear messages for an empty transcript or missing assumptions | **Functional** |
-| Fictional sample interviews | **Functional** |
-| Live language model selecting quotes and suggesting signals, with a one-line reason | **Planned** |
-| Multiple assumption tags per sentence | **Planned** |
-| Saving sessions, accounts, tracker or Zoom integration, audio transcription | **Out of scope** (deliberate non-goals) |
+| Three screens (welcome, paste your interview, review your evidence); the page opens empty | Functional |
+| Picking which sentences are evidence and matching them to assumptions | Simulated (keyword rules) |
+| Suggested signal: Supports / Challenges / Mixed / Unclear | Simulated (cue-word and negation rules) |
+| Highlighted matching words on each quote | Functional |
+| Word-for-word quote check; an edited quote that no longer matches can't be accepted or exported | Functional |
+| Context view of the surrounding lines | Functional |
+| User must choose the signal before a row can be exported | Functional |
+| Weak-match and leading-question flags | Simulated (rules) |
+| Interviewee detection and skipping filler or voicemail lines | Partial (depends on speaker labels; the page warns if they're missing) |
+| "No linked evidence yet" panel with a missed-evidence warning | Functional |
+| CSV download and copy | Functional (download can be blocked inside some embedded previews, but copy works) |
+| Messages for an empty transcript or missing assumptions | Functional |
+| Fictional sample interviews | Functional |
+| A live language model that finds quotes and suggests signals with a short reason | Planned |
+| Tagging one sentence to more than one assumption | Planned |
+| Accounts, saved sessions, tracker or Zoom integration, transcription | Out of scope |
 
 ## 4. AI role
 
-| | |
-|---|---|
-| **Task** | Extraction and classification. Read a conversational transcript, pick the sentences that bear on the user's assumptions, match each to one assumption, and suggest whether it supports or challenges it. |
-| **Inputs** | Transcript text with speaker labels, and the user's assumption list. Transcripts can contain names, company details and sponsor-confidential information. |
-| **Outputs** | Draft evidence rows: the exact quote, line, assumption ID, suggested signal, flags, an observation and a draft interpretation. |
-| **Place in the flow** | Between **Analyze** and the review cards. Nothing the AI produces is final until the user confirms it. |
-| **Intended value** | Turns an hour of reading and copying into a short, traceable list to check. |
-| **User control** | Every quote is verified against the transcript. The user reads the context, chooses the final signal, can edit or reject any row, and only confirmed rows are exported. |
+The job I gave the AI is narrow on purpose: read a transcript and find the sentences that matter for my assumptions. For each one, it matches the sentence to an assumption and suggests whether it supports or challenges it. The inputs are the transcript and the assumption list. The output is a set of draft evidence cards. The AI sits between clicking Analyze and the user's review, and nothing it produces is final. Every quote gets checked against the transcript, and the user reads the context and picks the signal before anything is exported. The value is turning an hour of reading and copying into a short list I can check in a few minutes.
 
-**Why AI rather than rules, search or templates.** The checkpoint tests answer this directly:
-- **Missed evidence.** When the Typical 1 interview was reworded, keyword rules found **1 of 6** answers. "Our couplings took five months to show up" means a lead-time problem, but shares almost no words with the assumption.
-- **Wrong labels.** In Typical 2, the rules suggested a wrong or Unclear signal on **all 5** rows, and missed three relevant lines.
-
-Search and templates have the same limit: they match words, not meaning. Judging whether a statement supports or challenges a hypothesis requires understanding it, which is the job a language model can do.
-
-AI is *not* used for the parts that must be reliable: quote verification and export rules stay deterministic.
+Right now this part is simulated with keyword rules, and my testing showed why that isn't good enough. When I reworded the Typical 1 interview, the rules found only 1 of the 6 relevant answers. For example, "our couplings took five months to show up" is clearly a lead-time problem, but it barely shares any words with my assumption. In the Typical 2 interview, the suggested signal was wrong or Unclear on all 5 cards. Search and templates have the same weakness, because they match words, not meaning. Deciding whether someone's answer supports or challenges an assumption takes understanding the sentence, and that's what a language model is for. I purposely kept AI out of the parts that need to be exact: the quote check and the export rules are plain code.
 
 ## 5. Implementation overview
 
+Evidence Sorter is a single web page (`index.html`) built with HTML, CSS and JavaScript and hosted on GitHub Pages. There is no server, database, account or API key. Everything runs in the browser and is cleared on refresh, so no transcript is sent or saved anywhere.
+
 ```mermaid
 flowchart LR
-  A[User pastes transcript + assumptions] --> B[Parse: speaker turns, line numbers, assumption IDs]
-  B --> C["Analysis (SIMULATED): keyword overlap, synonyms, negation and cue-word rules"]
-  C --> D[Verify every quote word for word against the transcript]
-  D --> E[Evidence cards: highlight, flags, suggested signal]
-  E --> F{User review: Context, Accept + choose signal, Edit, Reject}
-  F --> G[CSV of confirmed, verified rows]
+  A[Paste transcript and assumptions] --> B[Split into speaker lines and assumption IDs]
+  B --> C[Simulated analysis: keyword rules]
+  C --> D[Check every quote word for word]
+  D --> E[Evidence cards]
+  E --> F{User reviews and chooses the signal}
+  F --> G[CSV of confirmed rows]
 ```
 
-- **Interface.** One self-contained page (`index.html`, HTML, CSS and JavaScript), hosted on GitHub Pages. It can also be opened offline.
-- **Data.** Everything stays in the browser's memory. Nothing is sent to a server or saved, and refreshing clears it. The sample interviews are fictional.
-- **Connected models or services.** None. No API keys or accounts.
-- **How the simulation works.**
-  - The page splits the transcript into lines and finds the interviewee (the speaker who talks most and asks fewest questions).
-  - It skips filler and voicemail lines, and reduces each sentence and assumption to key words, using small synonym groups such as "backup", "shelf", "inventory" → stock.
-  - A sentence matches when it shares at least two key words with an assumption. It is a **strong** match when it shares at least three and 40% of the assumption's key words.
-  - Cue words set the suggested signal. A negation within three words flips a cue: "never delayed" challenges, while "delayed" supports.
-  - A yes/no question from the interviewer about the same topic just before an answer adds the leading-question flag.
-- **Manual steps.** The user reads the context, chooses every final signal, and pastes the CSV into their own tracker.
+The simulation works like this. The page splits the transcript into lines and picks the interviewee: the speaker who talks the most and asks the fewest questions. It skips filler and voicemail lines. Then it boils each sentence and each assumption down to key words, using a few small synonym groups (for example "shelf", "backup" and "inventory" all count as stock). A sentence matches an assumption if they share at least two key words. It counts as a strong match if they share at least three, covering 40% of the assumption's key words. Cue words set the suggested signal, and a negation within three words flips it, so "never delayed" challenges while "delayed" supports. If the interviewer asked a yes/no question on the same topic right before the answer, the card gets a leading-question flag. The manual steps are reading the context, choosing each signal, and pasting the CSV into my tracker.
 
 ## 6. Evidence and decisions
 
-Sources: [checkpoint test table](docs/revision.md#3-evaluation), [response to peer feedback](docs/revision.md#2-response-to-peer-feedback), [before-and-after comparison](docs/revision.md#before-and-after-same-inputs-v1-rules-vs-v2-rules), and [interpretation of results](docs/revision.md#what-the-evidence-tells-me).
+My evidence comes from the checkpoint: the [test table](docs/revision.md#3-evaluation), the [response to peer feedback](docs/revision.md#2-response-to-peer-feedback), the [before-and-after comparison](docs/revision.md#before-and-after-same-inputs-v1-rules-vs-v2-rules) and my [interpretation of the results](docs/revision.md#what-the-evidence-tells-me). Three findings shaped the product.
 
-1. **The verification gate is the product's most trusted feature, so it was kept unchanged.** All three peer reviewers singled it out. In every checkpoint test, no unverified quote could be accepted or exported, including when a quote was deliberately edited into invented text.
-2. **Missed evidence was the most serious problem, but a manual fix made the tool confusing.** Two reviewers warned that "Still needs evidence" could call an assumption untested when the rules had simply missed it.
-   - I tried their suggestion, a list of unmatched lines the user links by hand, and removed it because it cluttered the flow with non-evidence.
-   - Instead, I improved the rules so the lines reviewers named now appear. In the before/after on the same inputs, the backup-stock line went from *not shown* to a P3 row, and "never delayed" went from Unclear to Challenges.
-   - I also stopped counting weak matches as coverage, and reworded the gap panel to warn that silence is not proof.
-3. **Labels need human judgment, so the user chooses the signal.** Typical 2's suggestions were wrong or Unclear on all 5 rows, so the user now chooses the signal with the context in front of them. In the risk test with leading questions:
-   - the interviewer's own keyword-filled statement never became evidence
-   - a one-word "Yeah." was skipped
-   - both prompted answers were flagged
-   - nothing could be confirmed without a chosen signal
+First, the word-for-word quote check was the feature people trusted most, so I didn't touch it. All three classmates who reviewed the prototype pointed it out as the strongest part. It held in every test, including when I deliberately edited a quote into something the interviewee never said.
 
-**What the evidence supports.** Because the AI is simulated, these tests show that the **workflow and safeguards** work and that the example outputs are understandable. They support the value of a traceable, reviewable first pass. They do **not** measure how accurate a real model would be.
+Second, missed evidence was the biggest problem. Two reviewers warned that "Still needs evidence" could make an assumption look untested when the rules had simply missed the quote. Their suggested fix was a list of unmatched lines that I could link by hand. I tried it and took it out, because it filled the screen with small talk and made the tool confusing. Instead I improved the rules so the lines they pointed out now show up. Running the same inputs before and after, the "extra lots on the shelf" line went from not showing at all to a P3 card. "Never delayed" went from Unclear to Challenges. I also stopped counting weak matches as coverage, and reworded the gap panel so it says plainly that silence isn't proof.
 
-**What remains uncertain:**
-- how well a language model would find paraphrased evidence, and how consistent its suggestions would be across repeated runs
-- whether users actually save time compared with hand-coding (not timed)
-- whether users will think about each signal rather than accept the suggestion
+Third, the suggested labels weren't reliable enough to trust on their own, so the user picks the signal. In the leading-questions test:
+- the interviewer's own statement never became evidence
+- a one-word "Yeah." was skipped
+- both prompted answers were flagged
+- nothing could be confirmed until a signal was chosen
 
-The tests used seven fictional interviews, not real ones.
+Because the AI is simulated, these results tell me the workflow and safeguards work and that the example output makes sense to a user. They don't tell me how accurate a real model would be. I still don't know how well a model would catch reworded evidence, or how consistent its suggestions would be from run to run. I also haven't timed anyone, so I don't know how much time the tool actually saves, or whether people will stop and think about each signal instead of just accepting my suggestion. All seven test interviews were fictional.
 
 ## 7. Limitations and next priorities
 
-**Supported use.** One de-identified, speaker-labelled English transcript at a time, with a short list of clearly worded assumptions. Treat the output as a first draft to review, not an analysis.
-
-**Known constraints:**
-- The rules miss evidence worded differently: 1 of 6 in the paraphrase test.
-- Suggested signals are often wrong or Unclear.
-- Each sentence maps to only one assumption.
-- Transcripts without speaker labels may pull in the interviewer's words (the page warns).
-- Download can be blocked inside embedded previews; Copy CSV works there.
+Right now Evidence Sorter works best for one de-identified, speaker-labeled English transcript at a time, with a short list of clearly worded assumptions. The output should be treated as a first draft to review, not a finished analysis. It has these limits:
+- It misses evidence that's phrased differently: 1 of 6 in the reworded test.
+- The suggested signals are often wrong or Unclear.
+- Each sentence can only be tied to one assumption.
+- Transcripts without speaker labels can pull in the interviewer's own words, though the page warns about this.
+- Download can be blocked in some embedded previews, but copy works.
 - Nothing is saved between sessions.
 
-**Most valuable next step.** Replace the simulated matching with a live language model behind a small server route, with the API key kept out of the repository. Keep word-for-word verification and user confirmation exactly as they are, and add a one-line reason to each suggestion. Then re-run the same checkpoint inputs, three times each, to measure missed evidence and label consistency. Finally, time a classmate on a de-identified transcript against hand-coding.
-
-**Before using real interviews.** A live model would send transcripts to a model provider, so de-identification and the sponsor's consent are required first.
+If I kept going, the most valuable next step would be replacing the keyword rules with a real language model behind a small server. The API key would stay out of the repository. I'd keep the word-for-word check and the user's confirmation exactly as they are, and add a short reason to each suggestion. Then I'd re-run the same checkpoint tests three times each to measure missed evidence and consistency, and time a classmate using the tool against coding a transcript by hand. Before I ever used it on real interviews, I'd need to de-identify the transcripts and get my sponsor's okay, since a live model would send them to an outside provider.
