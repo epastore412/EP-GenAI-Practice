@@ -1,20 +1,39 @@
 # Evidence Sorter
 
+**Eva Pastore** · ESTEEM GenAI course · Final Project (December 2026)
+
 **Evidence Sorter turns one customer-discovery interview transcript into draft evidence.** Each piece of evidence is an exact quote, tagged to an assumption you are testing, and you confirm every one before exporting it.
 
 **Intended user:** a graduate student or early-stage founder running sponsor-backed B2B discovery interviews. After each call they must pull exact quotes from a long transcript, match them to many overlapping assumptions, and keep what was said separate from what they think it means, all by hand.
 
 > **AI status: simulated (Wizard-of-Oz).** Keyword rules stand in for an AI model. Quote verification, review, confirmation, and export work for real. See [What works now, and what is simulated](#what-works-now-and-what-is-simulated).
 
+## Final project materials
+
+| Component | Where |
+|---|---|
+| Final PRD | [prd-final.md](prd-final.md) |
+| Implementation and ethics write-up | [implementation-ethics.md](implementation-ethics.md) |
+| Submitted prototype (checkpoint version, unchanged) | [Live prototype](https://epastore412.github.io/EP-GenAI-Practice/) · code in [`index.html`](index.html) |
+| Tests and before/after comparison | [docs/revision.md: Evaluation](docs/revision.md#3-evaluation) |
+| Peer feedback response | [docs/revision.md: Response to peer feedback](docs/revision.md#2-response-to-peer-feedback) |
+| Risk response | [docs/revision.md: Risk response](docs/revision.md#4-risk-response-false-confidence-from-the-tools-silence-or-labels) |
+| AI-use disclosure (with final update) | [docs/ai-use-disclosure.md](docs/ai-use-disclosure.md) |
+| Demo video | [Demo Video](#demo-video) |
+| Pitch slide | [Evidence_Sorter_Pitch_Slide.pptx](Evidence_Sorter_Pitch_Slide.pptx), also in the shared class deck |
+
 ## Working prototype
+
+The submitted prototype is the Prototype Revision checkpoint version, unchanged.
 
 - **Live prototype:** [Open Evidence Sorter](https://epastore412.github.io/EP-GenAI-Practice/)
 - **Access:** no sign-in, account, or API key is needed. Open the link and click **Sort My Interview**.
+- **Supported sample inputs:** on the second screen, click a fictional sample (*Typical 1*, *Typical 2*, *Messy transcript*, *Off-topic*, or *Leading questions*), or paste your own de-identified transcript and assumptions.
 - **Offline:** download this repository and double-click `index.html` to open it in any modern browser.
 
 ## Demo Video
 
-**[Watch the draft demo on Google Drive](https://drive.google.com/file/d/1C2_r7fxZ0_XPSNGrCcJCk7EE7_Z6RbMU/view?usp=sharing)**
+**[Watch the demo on Google Drive](https://drive.google.com/file/d/1C2_r7fxZ0_XPSNGrCcJCk7EE7_Z6RbMU/view?usp=sharing)**
 
 Viewing access is granted to Emelia Hughes (ehughes8@nd.edu) and Samuel Huang (ghuang3@nd.edu). The narration notes are in [docs/demo-script.md](docs/demo-script.md).
 
@@ -22,12 +41,9 @@ Viewing access is granted to Emelia Hughes (ehughes8@nd.edu) and Samuel Huang (g
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The prototype: one self-contained page (open this, or let Replit serve it) |
-| [`src/core.js`](src/core.js) | Simulated analysis rules and word-for-word quote verification |
-| [`src/samples.js`](src/samples.js) | Fictional sample interviews and assumptions |
-| [`src/index.src.html`](src/index.src.html) | Page layout, styles, and interface code |
-| [`build.js`](build.js) | Combines `src/` into `index.html` (`node build.js`) |
-| [`tests/`](tests) | Test inputs, test scripts, results (`results.json`, `before-after-results.json`), and screenshots |
+| [`index.html`](index.html) | The prototype: one self-contained page with its HTML, styles, simulated analysis rules and quote verification. Open it, or use the live link |
+| [`docs/`](docs) | Checkpoint revision documentation, AI-use disclosure, and demo script |
+| `Project Prototype 1`, `Prototype Revision.md`, `Prototype Revision- Evidence Sorter` | Files from earlier milestones, kept for the record |
 
 ## Revision documentation
 
@@ -43,9 +59,9 @@ All in [docs/revision.md](docs/revision.md):
 - [Remaining limitations](docs/revision.md#5-remaining-limitations-ranked-by-effect-on-the-central-task)
 - [Priorities for the final project](docs/revision.md#6-priorities-for-the-final-project)
 
-## Draft AI-use disclosure
+## AI-use disclosure
 
-See [docs/ai-use-disclosure.md](docs/ai-use-disclosure.md). It covers the tools used, development assistance, representative prompts, human judgment, verification, and the AI inside the product.
+See [docs/ai-use-disclosure.md](docs/ai-use-disclosure.md). It covers the tools used, development assistance, representative prompts, human judgment, verification, the AI inside the product, and a short update for the final project.
 
 ---
 
