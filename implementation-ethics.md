@@ -2,7 +2,7 @@
 
 **Eva Pastore** · ESTEEM GenAI course · Final Project, December 2026
 
-## Product judgment
+## Product judgment:
 
 I chose to do this project on this topic because I felt it was very relevant to the overall ESTEEM capstone experience, and is something that myself and my peers have struggled with. My ESTEEM capstone asks whether Ideal Tridon Group can enter the single-use bioprocessing market, and the answer rests on customer-discovery interviews, as all the other capstone do and early-stage entrepreneurial efforts. After every call I had a transcript of thousands of words and an assumptions tracker with dozens of overlapping hypotheses. It was overwhelming and confusing, especially with multiple interviews per week. I would go back to the transcript or recording and pull the most important quotes, decide which assumption each one spoke to, and keep what the person said separate from what I thought it meant. I wanted to use this project as an ideation of a tool that would do the first pass and take some of that burden away, without giving it full autonomy and keeping the ownership of the work.
 
@@ -10,7 +10,7 @@ That first pass through of the transcript is where I gave AI a role in this proj
 
 My understanding of the product changed through the process of testing it. At first I thought the value was speed. After the checkpoint tests, I think the value is defensible, evidence-supported speed. This workflow is only useful if the user can trust that nothing shown is hallucinated and can clearly see what the tool might have missed. I also learned that missed evidence is a overlooked risk over wrong evidence, and this was definitely harder to design for, especially given nuances in transcripts. When a reworded interview went through the tool, it found 1 of 6 relevant answers, and it did not signal that anything was missing. That result moved my focus from adding features to being honest about what the tool's silence means.
 
-## Building with AI
+## Building with AI:
 
 I built the prototype with Claude as a development partner. It wrote the HTML and JavaScript, the keyword rules, the scripted browser tests, and drafts of the documentation. It helped most with volume and speed: it turned my requirements into a working page in one pass, wrote tests that drove the real page through every sample case, and reworked the visual design quickly each time I asked. The rules I gave it at the first milestone became the product's core safeguards: label the simulation, never paraphrase a quote, verify every quote, and don't invent evidence to fill the table.
 
@@ -18,31 +18,27 @@ There were some notable instances where AI assistance created problems rather th
 
 It also first created an overly complicated visual for the tool. I rejected a monospaced "typewriter" font and then italic text because they made the tool harder to read. I had to declutter the look of the tool and keep it simple, clean, and easy to understand.
 
-Testing was the other place my judgment mattered. Claude wrote and ran the tests, so in effect the tool was grading itself. I treat those results as evidence about the workflow, not as proof. I also made sure the documents call the analysis simulated everywhere, including in the app's header.
-
-## Risks and trade-offs
+## Risks and trade-offs:
 
 The first risk would be over-reliance on the tool's output. This is the risk I designed around, and it ties to the course theme of over-reliance on AI. I think that this could be a result of automation bias, which is when people trust an automated aid more than they should and stop checking it. In Evidence Sorter it can happen in a couple different ways, the first is trusting a label. In my Typical 2 test, the suggested signal was wrong or Unclear on all five rows. One quote was labeled "Challenges" only because the interviewee said "Rarely." The second is trusting no response or trusting that the tool didn't miss anything in the transcript. In the paraphrase test, five of six real answers produced no card at all. A user could read "No linked evidence yet" as "this assumption was never discussed." and move on with their evidence not knowing that it should have been a flagged quote in their conversation. A student or entrepreneur who acts on these outputs could tell a sponsor that a market need doesn't exist, or that it does, on the basis of a keyword match. 
 
 A second risk that could come up is privacy and confidentiality of interview data. Discovery transcripts contain real names, employers, supplier relationships, prices and plans, etc. The interviewees spoke to the student, and could not necessarily understand or want that transcript to be input into a different software for the information they shared to be tracked. The current prototype attempts to avoid this risk by running entirely in the browser, sends nothing anywhere, and saves nothing, so refreshing clears it, and the repository contains only fictional samples. But the most valuable next step, a live language model, would send transcripts to an outside bank or tracker. This brings up a question of ownership. Who do that quotes and the transcript belong to? who do the conclusions of the evidence belong to? Is it ok if the interviewee is made aware before they answer any questions?
 
 
-## Safeguards and limits
+## Safeguards and limits:
 
 The safeguards I added were used to target the shortcut, and not just highlight the warning label. First, every quote is verified against the transcript. An edited quote that no longer matches cannot be accepted or exported. All three peer reviewers liked this limitation to the tool, and every checkpoint test confirmed that it held-up when needed. Second, the user chooses the signal, accepting a card opens the surrounding transcript lines and requires the user to pick the signal. The tool's guess is only a suggestion, and "Confirm and accept" stays disabled until that choice is made, by the user only. Third, any leading questions are flagged. In the risk test, the interviewer's own keyword-filled statement never became evidence, a one-word "Yeah." was skipped, and both prompted answers were flagged in the card and in the export. Finally, missing evidence carries a warning, so the gap panel says the rules can miss evidence worded differently, and weak matches no longer count as coverage.
 
 My evidence shows these safeguards work mechanically. It does not show that they change behavior. A hurried user can still pick the suggested signal without thinking, and the missed-evidence warning is text, not a check. Those are the honest limits. The leading-question flag is itself a word rule: it missed the hedge in "Sure, I guess we'd pay a premium." On privacy, the current safeguard is simply not collecting anything. Before a live model is connected, I would need de-identification before upload, the sponsor's agreement, and a provider whose data terms fit confidential interviews. All of my evidence comes from seven fictional interviews, and I haven't timed a real user, so how much time the tool really saves is still an open question.
 
-## Course concepts
+## Course concepts:
 
 Over-reliance on AI and automation biases.This concept explains why my main design choice is the confirmation step rather than better labels alone. Any better labels would make users trust the output more, and so check it less. Requiring the user to read the context and choose the signal is a small, deliberate source of friction that keeps the user present in the decision and mindful of the evidence that is being sorted. Highlighting the matched words serves the same purpose, it shows why a card appeared, so its weaknesses are visible and the user can judge for themselves if its valid evidence or not to carry forward. 
 
-Wizard-of-Oz prototyping. The course allowed simulating the AI, the technique is to stand in for intelligent behavior so the experience can be tested before the technology is built. My keyword rules let me test this workflow, the safeguards and peer reactions without an API key or sending data anywhere. The method also has a limit, a simulation can't tell you how well the real AI will perform. That is why my documents separate evidence about the experience from untested claims about model accuracy. The paraphrase failure is a useful result precisely because it shows where a real model has to earn its place.
+Another course concept included in this project is Wizard-of-Oz prototyping. The course allowed simulating the AI, the technique is to stand in for intelligent behavior so the experience can be tested before the technology is built. My keyword rules let me test this workflow, the safeguards and peer reactions without an API key or sending data anywhere. The method also has a limit, a simulation can't tell you how well the real AI will perform. That is why my documents separate evidence about the experience from untested claims about model accuracy. The paraphrase failure is a useful result precisely because it shows where a real model has to earn its place.
 
 ## Entrepreneurial learning
 
 The biggest lesson is that in an AI product the safeguard can be the product. My classmates criticized the matching. What they did enjoy about this project was that every quote was real and every decision was theirs. For a startup, that changes the pitch from "AI analyzes your interviews" to "a first pass you can defend." I think the second is more honest and more likely to earn trust from careful users.
 
 The second lesson is about evaluation. A good test is one designed to break your claim. The paraphrase test, suggested by a classmate, did more for my understanding than all the cases that passed. It told me exactly which component needs AI and which should never use it. Quote verification must stay deterministic; meaning-matching needs a model.
-
-Both lessons apply directly to my capstone. My capstone relies on the same evidence discipline and support,  observations logged separately from interpretations, and conclusions only as strong as the quotes behind them. Building this tool made me more careful about the difference between "no evidence" and "evidence I didn't capture." That matters when a go/no-go decision for a sponsor depends on interview data. For a future venture, I would start the same way: simulate the intelligent part, test the workflow and its failure modes with real people, and only then pay for the model.
