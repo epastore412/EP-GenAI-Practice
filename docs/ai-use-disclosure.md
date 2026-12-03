@@ -5,7 +5,6 @@
 ## Tools used
 
 - **Claude (Anthropic), in claude.ai:** problem-framing outline, prototype code, test scripts, documentation, the final PRD and reflection drafts, and the pitch slide.
-- **Replit Agent:** used for the first working slice. **[Eva: confirm or delete this line.]**
 - **GitHub Pages:** hosts the live prototype. It is not an AI tool.
 - **No AI runs inside the product.** The analysis is simulated with keyword rules (see "AI inside the product").
 
@@ -53,7 +52,7 @@
 ## Final project update (December 2026)
 
 - **Prototype unchanged.** The submitted prototype is the checkpoint version. No new code, features, or tests were added for the final.
-- **Documents:** I used Claude to draft `prd-final.md` and `implementation-ethics.md` from the checkpoint tests, peer feedback, and my earlier project work, and to restore checkpoint documents missing from the repository. I reviewed them against my project before submitting. **[Eva: confirm once you have read both.]**
+- **Documents:** I used Claude to draft `prd-final.md` and `implementation-ethics.md` from the checkpoint tests, peer feedback, and my earlier project work, and to restore checkpoint documents missing from the repository. I then reviewed both and rewrote parts of them in my own words before submitting.
 - **Slide:** Claude built the one-page pitch slide from screenshots of the prototype. I asked for simpler text and larger screenshots, and had the key finding reworded so it reads plainly: "When answers were phrased differently, it found just 1 of 6."
 
 No credentials, API keys, or real interview data are in this repository.
